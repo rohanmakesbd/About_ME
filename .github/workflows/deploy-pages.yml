@@ -2,8 +2,7 @@ name: Deploy website to GitHub Pages
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -29,8 +28,9 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Prepare static site
         run: |
-          mkdir -p _site
+          mkdir -p _site/assets
           cp index.html _site/index.html
+          if [ -d assets ]; then cp -R assets/. _site/assets/; fi
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
